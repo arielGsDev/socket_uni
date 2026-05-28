@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'Sora', system-ui, sans-serif;
+  background: #0f1115;
+  color: #e7ecf2;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --surface: #151923;
+  --surface-soft: #1b2130;
+  --surface-strong: #0b0d12;
+  --accent: #f4a261;
+  --accent-strong: #ffce8b;
+  --accent-soft: rgba(244, 162, 97, 0.2);
+  --muted: #9aa4b2;
+  --border: rgba(231, 236, 242, 0.08);
+  --shadow: rgba(10, 12, 18, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(circle at top, #1e2433 0%, #0f1115 55%);
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#app {
+  min-height: 100svh;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(145deg, rgba(29, 35, 48, 0.8), rgba(12, 14, 21, 0.9));
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 24px 50px -30px var(--shadow);
+  animation: floatUp 0.6s ease both;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: var(--accent-strong);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 40px;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 520px;
+  color: var(--muted);
+}
+
+.status-card {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  min-width: 180px;
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.value {
+  font-size: 20px;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.35fr) minmax(320px, 1fr);
+  gap: 24px;
+}
+
+.panel {
+  background: var(--surface);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: floatUp 0.6s ease both;
+  animation-delay: 0.1s;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.panel-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--surface-soft);
+  color: #fff;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(244, 162, 97, 0.2);
+}
+
+button {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: #20130a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 20px -12px rgba(244, 162, 97, 0.6);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
+button.ghost:disabled {
+  opacity: 0.4;
+}
+
+.user-list {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.user-list h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.user-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.user-list li {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-list button {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #f3f5f9;
+  font-size: 12px;
+}
+
+.user-list button.active {
+  background: var(--accent-soft);
+  border-color: rgba(244, 162, 97, 0.6);
+}
+
+.chat-panel {
+  min-height: 520px;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-list {
+  flex: 1;
+  background: var(--surface-strong);
+  border-radius: 18px;
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 360px;
+}
+
+.message {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  animation: floatUp 0.3s ease both;
+}
+
+.message-self {
+  background: rgba(244, 162, 97, 0.18);
+  border-color: rgba(244, 162, 97, 0.4);
+}
+
+.message-peer {
+  background: rgba(80, 156, 255, 0.18);
+  border-color: rgba(80, 156, 255, 0.4);
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.message-user {
+  color: #f7f1e8;
+  font-weight: 600;
+}
+
+.message p {
+  margin: 0;
+  color: #e7ecf2;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.composer-input {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.emoji-button {
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 18px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: #f3f5f9;
+  box-shadow: none;
+}
+
+.emoji-button:hover {
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.emoji-picker {
+  position: absolute;
+  right: 0;
+  bottom: 56px;
+  z-index: 10;
+  box-shadow: 0 18px 30px -20px rgba(6, 8, 12, 0.85);
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ghost {
+  background: transparent;
+  color: #f3f5f9;
+  border: 1px solid var(--border);
+}
+
+.ghost:hover {
+  box-shadow: none;
+}
+
+.error {
+  color: #ffb199;
+  font-size: 12px;
+  background: rgba(255, 177, 153, 0.12);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
